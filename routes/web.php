@@ -17,8 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/dashboard', function () {
     return view('dashboard');})->name('dashboard');
-    // Route::get('/product', function () {
-    // return view('product');})->name('dashboard');
+    Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index']);
+    Route::post('/products', [\App\Http\Controllers\ProductController::class, 'store'])->name('products.store');
+    Route::delete('/products/{product}', [\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy');
     // Route::get('/admin_home_page', function () {
     // return view('admin_home_page');})->name('admin_home_page');
     Route::get('/admin_home_page', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin_home_page'); 

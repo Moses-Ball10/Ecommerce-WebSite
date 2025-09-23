@@ -29,7 +29,7 @@
     <!-- Header -->
     <header class="header">
         <div class="header-left">
-            <a href="product" class="btn btn-primary">Products</a>
+            <a href="products" class="btn btn-primary">Products</a>
             <a href="orders" class="btn btn-secondary">Orders</a>
         </div>
         <div class="header-right">

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('type');
-            $table->boolean('available');
-            $table->boolean('featured')->default(false);
+            $table->integer('stock')->default(0);
+            $table->integer('price');
             $table->timestamps();
         });
     }

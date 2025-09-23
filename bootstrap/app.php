@@ -18,15 +18,15 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
         
-//         $middleware->alias([
-//     'prevent-history' => PreventHistoryCaches::class,
-// ]);
+        $middleware->alias([
+    'prevent-history' => PreventHistoryCaches::class,
+]);
        
         $middleware->web(append: [
             HandleAppearance::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
-            // PreventHistoryCaches::class,
+            PreventHistoryCaches::class,
         ]);
 
         
