@@ -1,0 +1,27 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+
+use function Termwind\render;
+
+Route::get('/', function () {
+    return view('home');
+});
+
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/dashboard', function () {
+    return view('dashboard');})->name('dashboard');
+    // Route::get('/product', function () {
+    // return view('product');})->name('dashboard');
+    // Route::get('/admin_home_page', function () {
+    // return view('admin_home_page');})->name('admin_home_page');
+    Route::get('/admin_home_page', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin_home_page'); 
+});
+
+require __DIR__.'/auth.php';
