@@ -33,21 +33,29 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ $order->shipping_address }}</td>
                             
                             
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                @if ($order->status === 'pending')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
-                                        Pending
-                                    </span>
-                                @elseif ($order->status === 'completed')
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
-                                        Completed
-                                    </span>
-                                @else
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
-                                        {{ ucfirst($order->status) }}
-                                    </span>
-                                @endif
-                            </td>
+                           <td class="px-6 py-4 whitespace-nowrap text-sm">
+    <form action="{{ route('orders.updateStatus', $order->id) }}" method="POST">
+        @csrf
+        @method('PATCH')
+        <select name="status"
+            onchange="this.form.submit()"
+            class="rounded px-2 py-1 text-sm
+                @if($order->status === 'pending') bg-yellow-100 text-yellow-800
+                @elseif($order->status === 'processing' || $order->status === 'shipped') bg-blue-100 text-blue-800
+                @elseif($order->status === 'delivered') bg-green-100 text-green-800
+                @elseif($order->status === 'canceled') bg-red-100 text-red-800
+                @else bg-gray-100 text-gray-800
+                @endif
+            ">
+            @foreach(\App\Models\Order::getStatuses() as $status)
+                <option value="{{ $status }}" {{ $order->status === $status ? 'selected' : '' }}>
+                    {{ ucfirst($status) }}
+                </option>
+            @endforeach
+        </select>
+    </form>
+</td>
+
                             
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $order->created_at->format('Y-m-d H:i') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${{ number_format($order->total_amount, 2) }}</td>

@@ -7,9 +7,21 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $table = "orders";
+    protected $fillable = [
+        'user_id',
+        'status',          
+        'total_amount',
+        'item_count',
+        'shipping_address',
+    ];
 
      public function user()
 {
     return $this->belongsTo(User::class);
 }
+
+   public static function getStatuses()
+    {
+        return ['pending', 'processing', 'shipped', 'delivered', 'canceled'];
+    }
 }

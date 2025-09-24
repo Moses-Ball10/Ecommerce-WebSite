@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\OrederController;
 use Illuminate\Support\Facades\Route;
 
 use function Termwind\render;
@@ -23,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders', [\App\Http\Controllers\OrederController::class, 'index'])->name('order.index');
     Route::post('/orders', [\App\Http\Controllers\OrederController::class, 'store'])->name('order.store');
     Route::delete('/orders/{order}', [\App\Http\Controllers\OrederController::class, 'destroy'])->name('order.destroy');
+    Route::patch('/orders/{order}/status', [OrederController::class, 'updateStatus'])->name('orders.updateStatus');
+
     // Route::get('/admin_home_page', function () {
     // return view('admin_home_page');})->name('admin_home_page');
     Route::get('/admin_home_page', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin_home_page'); 

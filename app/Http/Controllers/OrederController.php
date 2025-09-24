@@ -12,4 +12,14 @@ class OrederController extends Controller
         return view('orders', compact('orders'));
 
     }
+    public function updateStatus(Request $request, Order $order)
+    {
+        $request->validate([
+            'status' => 'required|string|in:' . implode(',', Order::getStatuses()),
+        ]);
+
+        $order->update(['status' => $request->status]);
+
+        return redirect()->back()->with('success', 'Order status updated successfully.');
+    }
 }
