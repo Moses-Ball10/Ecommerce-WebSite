@@ -20,6 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/products', [\App\Http\Controllers\ProductController::class, 'index'])->name('products.index');
     Route::post('/products', [\App\Http\Controllers\ProductController::class, 'store'])->name('products.store');
     Route::delete('/products/{product}', [\App\Http\Controllers\ProductController::class, 'destroy'])->name('products.destroy');
+    Route::get('/orders', [\App\Http\Controllers\OrederController::class, 'index'])->name('order.index');
+    Route::post('/orders', [\App\Http\Controllers\OrederController::class, 'store'])->name('order.store');
+    Route::delete('/orders/{order}', [\App\Http\Controllers\OrederController::class, 'destroy'])->name('order.destroy');
     // Route::get('/admin_home_page', function () {
     // return view('admin_home_page');})->name('admin_home_page');
     Route::get('/admin_home_page', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin_home_page'); 

@@ -13,4 +13,8 @@ class Product extends Model
         'stock',
         'type',
     ];
+
+
+   
 }
+

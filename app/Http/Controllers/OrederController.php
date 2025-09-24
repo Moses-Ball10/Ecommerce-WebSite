@@ -8,7 +8,8 @@ use App\Models\Order;
 class OrederController extends Controller
 {
     public function index(){
-        $orders = Order::all();
-        return view("orders", compact('orders'));
+        $orders = Order::with('user')->get();
+        return view('orders', compact('orders'));
+
     }
 }
