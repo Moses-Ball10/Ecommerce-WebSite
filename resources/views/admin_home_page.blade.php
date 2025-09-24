@@ -1,81 +1,104 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app') {{-- Reuse the admin layout --}}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Home Page</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            background-color: #f8f9fa;
-            border-bottom: 1px solid #dee2e6;
-        }
+@section('title', 'Users List')
 
-        .header-left a {
-            margin-right: 0.5rem;
-        }
-
-        .main-content {
-            padding: 2rem;
-        }
-    </style>
-</head>
-
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-left">
-            <a href="products" class="btn btn-primary">Products</a>
-            <a href="orders" class="btn btn-secondary">Orders</a>
+@section('content')
+    <div class="container mx-auto px-4 py-6">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Users</h1>
         </div>
-        <div class="header-right">
-            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+        <div class="flex justify-between items-center mb-6">
+            <div class="space-x-2">
+                <a href="{{ route('products.index') }}"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    Products
+                </a>
+                <a href="" class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    Orders
+                </a>
+            </div>
+
+            <form action="{{ route('logout') }}" method="POST" class="inline">
                 @csrf
-                <button type="submit" class="btn btn-danger">Logout</button>
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    Logout
+                </button>
             </form>
         </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="container">
-            <h2 class="mb-4">Users List</h2>
-
-            @if($users->isEmpty())
-                <div class="alert alert-warning">No users found.</div>
-            @else
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover align-middle table-theme">
-                        <thead class="table-dark">
-                            <tr>
-                                <th scope="col">#</th>
-                                <th scope="col">Name</th>
-                                <th scope="col">Email</th>
-                                <th scope="col">Phone</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($users as $index => $user)
-                                <tr>
-                                    <td>{{ $index + 1 }}</td>
-                                    <td>{{ $user->name }}</td>
-                                    <td>{{ $user->email }}</td>
-                                    <td>{{ $user->phone ?? 'N/A' }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @endif
+        <div class="bg-white shadow rounded-lg overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">#</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Email
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">Phone
+                        </th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-600 uppercase tracking-wider">Actions
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    @forelse($users as $user)
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ $loop->iteration }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $user->name }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ $user->email }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ $user->phone ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                <button type="button" onclick="openDeleteModal({{ $user->id }})"
+                                    class="text-red-600 hover:text-red-900">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-6 py-4 text-center text-gray-500">No users found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </main>
+    </div>
 
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+            <!-- Close -->
+            <button onclick="closeDeleteModal()"
+                class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">&times;</button>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+            <h2 class="text-xl font-bold mb-4 text-red-600">Confirm Deletion</h2>
+            <p class="mb-6">Are you sure you want to delete this user?</p>
 
-</html>
+            <!-- Delete Form -->
+            <form id="deleteForm" method="POST">
+                @csrf
+                @method('DELETE')
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeDeleteModal()"
+                        class="mr-2 bg-gray-400 text-white px-4 py-2 rounded">Cancel</button>
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal JS -->
+    <script>
+        function openDeleteModal(userId) {
+            // Update form action dynamically
+            let form = document.getElementById('deleteForm');
+            form.action = '/users/' + userId; // adjust route if needed
+
+            // Show modal
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+        }
+    </script>
+@endsection

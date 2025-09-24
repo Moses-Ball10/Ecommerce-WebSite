@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use App\Models\Product;
 
@@ -18,8 +19,8 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name'  => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'stock' => 'required|integer',
+            'price' => 'required|numeric|min:1',
+            'stock' => 'required|integer|min:0',
             'type'  => 'required|string|max:255',
         ]);
 

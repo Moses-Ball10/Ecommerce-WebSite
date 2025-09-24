@@ -36,7 +36,7 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $product->name }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                                 ${{ number_format($product->price, 2)
-                                                                                                                                            }}
+                                                                                                                                                                                                                                                                    }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{{ $product->stock }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
@@ -158,4 +158,34 @@
             document.getElementById('deleteModal').classList.add('hidden');
         }
     </script>
+    <!-- Validation Errors Modal -->
+    @if ($errors->any())
+        <div id="errorModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50">
+            <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+                <button onclick="closeErrorModal()"
+                    class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">&times;</button>
+
+                <h2 class="text-xl font-bold mb-4 text-red-600">Validation Error</h2>
+
+                <ul class="list-disc list-inside text-sm text-gray-700">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+
+                <div class="flex justify-end mt-4">
+                    <button onclick="closeErrorModal()" class="bg-gray-400 text-white px-4 py-2 rounded">Close</button>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    <script>
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+    </script>
+
+
+
 @endsection
