@@ -4,9 +4,12 @@
 
 @section('content')
     <div class="container mx-auto px-4 py-6">
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">Users</h1>
+        <div class="flex justify-center items-center py-8">
+            <h2 class="text-3xl font-bold text-gray-800 border-b-4 border-blue-600 pb-2">
+                User List
+            </h2>
         </div>
+
         <div class="flex justify-between items-center mb-6">
             <div class="space-x-2">
                 <a href="{{ route('products.index') }}"

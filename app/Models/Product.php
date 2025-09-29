@@ -12,6 +12,7 @@ class Product extends Model
         'price',
         'stock',
         'type',
+        'image',
     ];
 
 

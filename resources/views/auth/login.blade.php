@@ -104,7 +104,7 @@
             <!-- Email Address -->
             <div class="form-group">
                 <label for="email">Email</label>
-                <input id="email" class="input" type="email" name="email" value="admin@gmail.com" required autofocus
+                <input id="email" class="input" type="email" name="email" value="" required autofocus
                     autocomplete="username" />
                 <x-input-error :messages="$errors->get('email')" class="error" />
             </div>

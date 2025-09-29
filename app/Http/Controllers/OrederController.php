@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Order;
+use Illuminate\Support\Facades\Auth;
 
 class OrederController extends Controller
 {
@@ -22,4 +23,11 @@ class OrederController extends Controller
 
         return redirect()->back()->with('success', 'Order status updated successfully.');
     }
+
+    public function destroy(Request $request, Order $order)
+    {
+        $order->delete();
+        return redirect()->back()->with('success','Order has been deleted successfully.');
+    }
+   
 }

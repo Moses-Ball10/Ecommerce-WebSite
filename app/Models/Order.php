@@ -19,9 +19,14 @@ class Order extends Model
 {
     return $this->belongsTo(User::class);
 }
+public function items()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+    
 
    public static function getStatuses()
     {
-        return ['pending', 'processing', 'shipped', 'delivered', 'canceled'];
+        return ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
     }
 }
