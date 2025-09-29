@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Imports\ProductImport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
 {
@@ -67,5 +69,16 @@ public function update(Request $request, Product $product)
     $product->delete();
 
     return redirect()->back()->with('success', 'Product deleted successfully!');
+}
+
+public function import(Request $request)
+{
+    $request->validate([
+        'file' => 'required|mimes:xlsx,csv,txt'
+    ]);
+
+    Excel::import(new ProductImport, $request->file('file'));
+
+    return back()->with('success', 'Products imported successfully.');
 }
 }

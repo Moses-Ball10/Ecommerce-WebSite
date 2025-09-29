@@ -8,6 +8,9 @@ use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use function Termwind\render;
+use App\Exports\OrdersExport;
+use Maatwebsite\Excel\Facades\Excel;
+
 
 Route::get('/', function () {
     return view('home');
@@ -40,6 +43,11 @@ Route::middleware('auth')->group(function () {
     // return view('admin_home_page');})->name('admin_home_page');
     Route::get('/admin_home_page', [\App\Http\Controllers\AdminController::class, 'index'])->name('admin_home_page'); 
     Route::delete('/users/{id}', [\App\Http\Controllers\AdminController::class, 'destroy'])->name('user.destroy');
+    Route::post('/products/import', [ProductController::class, 'import'])->name('products.import');
+    Route::get('/orders/export', function () {
+        return Excel::download(new OrdersExport, 'orders.xlsx');
+    })->name('orders.export');
+
 });
 
 require __DIR__.'/auth.php';

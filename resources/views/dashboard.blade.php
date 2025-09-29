@@ -43,14 +43,50 @@
         </div>
     </div>
 
+
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h3 class="text-lg font-semibold mb-6">Available Products</h3>
 
-            @if($products->isEmpty())
-                <p class="text-center text-gray-500">No products available.</p>
-            @else
+
+            <form method="GET" action="{{ route('dashboard') }}" class="flex flex-wrap gap-4 mb-6">
+                <!-- Search by name -->
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search products..."
+                    class="border rounded px-3 py-2 w-60">
+
+                <!-- Category -->
+                <select name="type" class="border rounded px-3 py-2">
+                    <option value="">All Categories</option>
+                    <option value="Electronics" {{ request('type') == 'Electronics' ? 'selected' : '' }}>Electronics</option>
+                    <option value="Clothes" {{ request('type') == 'Clothes' ? 'selected' : '' }}>Clothes</option>
+                    <option value="Food" {{ request('type') == 'Food' ? 'selected' : '' }}>Food</option>
+                    <option value="Cosmetic" {{ request('type') == 'Cosmetic' ? 'selected' : '' }}>Cosmetic</option>
+                    <!-- Add your categories -->
+                </select>
+
+                <!-- Price Range -->
+                <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min Price"
+                    class="border rounded px-3 py-2 w-32">
+                <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Price"
+                    class="border rounded px-3 py-2 w-32">
+
+                <!-- Stock Availability -->
+                <select name="stock" class="border rounded px-3 py-2">
+                    <option value="">All Stock</option>
+                    <option value="in" {{ request('stock') == 'in' ? 'selected' : '' }}>In Stock</option>
+                    <option value="out" {{ request('stock') == 'out' ? 'selected' : '' }}>Out of Stock</option>
+                </select>
+
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    Filter
+                </button>
+            </form>
+        </div>
+        @if($products->isEmpty())
+            <p class="text-center text-gray-500">No products found.</p>
+        @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
                     @foreach($products as $product)
                         <div
                             class="relative bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition w-80 mx-auto flex flex-col">
@@ -111,8 +147,15 @@
                         </div>
                     @endforeach
                 </div>
-            @endif
-        </div>
+            </div>
+
+            <div class="mt-6">
+                {{ $products->links() }} <!-- Laravel pagination -->
+            </div>
+
+
+        @endif
+    </div>
     </div>
 
     <script>
