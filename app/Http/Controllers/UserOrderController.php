@@ -11,7 +11,7 @@ class UserOrderController extends Controller
     public function index()
 {
     $orders = Auth::user()->orders()->with('items.product')->get();
-
+    Order::where('is_status_changed', true)->update(['is_status_changed' => false]);
     return view('myorder', compact('orders'));
 }
 

@@ -140,7 +140,7 @@
             We're glad to have you here.<br>
             Explore our shop and discover amazing products.
         </div>
-        <a href="{{ url('/shop') }}">
+        <a href="{{ route('login') }}">
             <button class="welcome-btn">Start Shopping</button>
         </a>
     </div>

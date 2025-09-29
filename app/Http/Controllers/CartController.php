@@ -57,6 +57,7 @@ class CartController extends Controller
             'total_amount' => $cart->items->sum(fn($i) => $i->price * $i->quantity),
             'item_count' => $cart->items->sum('quantity'),
             'shipping_address' => 'Algeria',
+            "is_read" => false,
         ]);
 
         foreach ($cart->items as $item) {

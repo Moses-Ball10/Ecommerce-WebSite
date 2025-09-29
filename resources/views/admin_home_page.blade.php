@@ -17,8 +17,16 @@
                     Products
                 </a>
                 <a href="{{ route('order.index') }}"
-                    class="bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded shadow">
+                    class="relative bg-gray-600 hover:bg-gray-700 text-white font-semibold py-2 px-4 rounded shadow">
                     Orders
+                    @php
+                        $unreadOrders = \App\Models\Order::where('is_read', false)->count();
+                    @endphp
+                    @if($unreadOrders > 0)
+                        <span class="absolute -top-2 -right-3 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                            {{ $unreadOrders }}
+                        </span>
+                    @endif
                 </a>
             </div>
 

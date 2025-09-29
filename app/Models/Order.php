@@ -13,6 +13,7 @@ class Order extends Model
         'total_amount',
         'item_count',
         'shipping_address',
+        'is_read',
     ];
 
      public function user()

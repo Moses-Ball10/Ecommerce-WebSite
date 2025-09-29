@@ -10,6 +10,7 @@ class OrederController extends Controller
 {
     public function index(){
         $orders = Order::with('user')->get();
+        Order::where('is_read', false)->update(['is_read' => true]);
         return view('orders', compact('orders'));
 
     }
@@ -20,6 +21,7 @@ class OrederController extends Controller
         ]);
 
         $order->update(['status' => $request->status]);
+        Order::where('id', $order->id)->update(['is_status_changed' => true]);
 
         return redirect()->back()->with('success', 'Order status updated successfully.');
     }

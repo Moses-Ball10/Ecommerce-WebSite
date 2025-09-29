@@ -17,8 +17,20 @@
                 My Cart
             </a>
             <a href="{{ route('myorder.index') }}"
-                class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                class="relative bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
                 My Orders
+                @php
+                    $statusChangedOrders = \App\Models\Order::where('user_id', auth()->id())
+                        ->where('is_status_changed', true)
+                        ->count();
+                @endphp
+                @if ($statusChangedOrders > 0)
+                    <span
+                        class="absolute ml-2 -top-2 -right-3 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                        {{ $statusChangedOrders }}
+                    </span>
+
+                @endif
             </a>
 
             <!-- Logout Button -->
